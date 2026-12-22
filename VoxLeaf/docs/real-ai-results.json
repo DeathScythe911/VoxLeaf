@@ -1,0 +1,12 @@
+{
+  "voices": 54,
+  "real_upload_synthesis_decode": [
+    "EPUB",
+    "DOCX",
+    "PDF"
+  ],
+  "two_chapter_whole_book": "passed",
+  "whisper_transcript": "Every story deserves to be heard. Welcome to Voxleef, your personal audiobook library.",
+  "restart_cancel_resume_login_privacy": "passed",
+  "elapsed_seconds": 17.5
+}
