@@ -1,0 +1,1 @@
+48 Python tests and launcher checks passed. The Linux desktop Qt test searched for onyx, enabled Online covers and verified the first five real covers were loaded and visible. The Windows launcher was cross-built and checked against the source. Native Windows operation was not tested.
