@@ -1,0 +1,370 @@
+.vx {
+  color: var(--ink);
+  font: 500 14px/1.5 system-ui;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.vx button,
+.vx select,
+.vx input,
+.vx textarea,
+.vx-btn {
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  max-width: 100%;
+  cursor: pointer;
+}
+.vx button:hover,
+.vx .primary,
+.vx-btn:hover {
+  background: #c5ee99;
+  color: #162c22;
+}
+dialog.vx {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 24px;
+  width: min(640px, 94vw);
+  max-height: 87vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 22px 90px #0004;
+  background: var(--surface);
+}
+dialog.vx:not([open]) {
+  display: none;
+}
+.vx::backdrop {
+  background: #061a177d;
+  backdrop-filter: blur(5px);
+}
+.vx h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 0 0 15px;
+}
+.vx h3 {
+  margin: 20px 0 6px;
+}
+.vx label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+  gap: 8px;
+}
+.vx label :is(select, input:not([type="checkbox"]), textarea) {
+  width: 57%;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.vx option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.vx input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #578135;
+}
+.vx input[type="range"] {
+  padding: 0;
+  accent-color: #76a14d;
+}
+.vx textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.vx small {
+  display: block;
+  margin: 8px 0;
+  font-size: 13px;
+  opacity: 0.86;
+  overflow-wrap: anywhere;
+}
+.vx section {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 10px;
+}
+.vx output {
+  display: block;
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  font-weight: bold;
+}
+.vx .close {
+  float: right;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.vx button {
+  margin: 3px;
+}
+.vx-btn {
+  font-weight: 700;
+  font-size: 14px;
+}
+#library-grid.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rows .book-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+.rows .book-cover {
+  width: 76px;
+  height: 100px;
+  min-height: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.rows .book-details {
+  flex: 1;
+}
+.vxTimeline {
+  display: block;
+  margin: 12px 0;
+}
+.vxTimeline input {
+  width: 100%;
+  accent-color: #87b759;
+}
+#reading-paper {
+  isolation: isolate;
+  position: relative;
+}
+#reading-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--art) center/cover;
+  opacity: var(--alpha);
+  filter: blur(var(--blur)) brightness(var(--bright));
+}
+#reading-chapter-content {
+  padding-inline: var(--margin, 0);
+}
+#reading-chapter-content p {
+  line-height: var(--lead, 1.8);
+  letter-spacing: var(--track, normal);
+  margin-bottom: var(--gap, 1em);
+  font-family: var(--face, inherit);
+}
+#reading-chapter-content.dim p:not(.active-paragraph) {
+  opacity: 0.34;
+}
+#reading-chapter-content.rule .active-paragraph {
+  border-bottom: 3px solid currentColor;
+}
+#reading-chapter-content mark {
+  color: #18231e;
+  border-radius: 4px;
+}
+#reading-chapter-content .vxWord {
+  background: #ffd16d;
+  color: #151713;
+  border-radius: 4px;
+}
+#reading-chapter-content.fade {
+  animation: vxfade 0.45s ease;
+}
+@keyframes vxfade {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@media (min-width: 920px) {
+  #reading-chapter-content.pages {
+    height: 65vh;
+    columns: 2;
+    column-fill: auto;
+    column-gap: 4rem;
+    column-rule: 1px solid var(--line);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+  }
+}
+html.mini body {
+  min-width: 0;
+}
+html.mini #app-shell > *:not(#player-bar):not(.player-bar) {
+  visibility: hidden;
+}
+html.mini #player-bar {
+  visibility: visible;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+}
+::highlight(spoken) {
+  background: #ffd366;
+  color: #201b0c;
+}
+::highlight(lemon) {
+  background: #ffed94;
+  color: #19251c;
+}
+::highlight(mint) {
+  background: #b7efb1;
+  color: #19251c;
+}
+::highlight(rose) {
+  background: #ffc2d0;
+  color: #19251c;
+}
+#vxNote {
+  position: fixed;
+  bottom: 115px;
+  left: 48%;
+  z-index: 1500;
+  background: #c5ee99;
+  color: #15231f;
+  box-shadow: var(--shadow);
+}
+#vxExit {
+  display: none;
+}
+.mini #vxExit {
+  display: block;
+  position: fixed;
+  right: 10px;
+  top: 4px;
+  z-index: 99999;
+}
+.vx-skip {
+  color: #d0e6d7;
+  background: transparent;
+  border: none;
+  font: 600 12px system-ui;
+  padding: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vx-skip:hover {
+  color: #bef08d;
+}
+#reader-mic[data-wake] {
+  outline: 2px solid #d18b2a;
+}
+#reader-mic[data-wake]::after {
+  content: " · Wake on";
+}
+@media (max-width: 760px) {
+  .player-controls {
+    gap: 4px !important;
+  }
+  .vx-skip {
+    padding: 3px;
+  }
+}
+.vx-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.vx-options button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+  padding: 16px 12px;
+  text-align: left;
+  margin: 0;
+}
+.vx-options .icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.vx-options small {
+  margin: 3px 0 0;
+  line-height: 1.35;
+  font-size: 12px;
+  font-weight: 400;
+}
+.vx-dock {
+  display: flex;
+  justify-content: center;
+}
+@media (max-width: 560px) {
+  .vx-options {
+    grid-template-columns: 1fr;
+  }
+  .vx-options button {
+    padding: 9px;
+  }
+}
+
+.studio-version {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #c5ee99;
+  color: #193123;
+  border-radius: 24px;
+  font: 700 13px system-ui;
+}
+
+/* Stay in the reader's grid track while the text scrolls. */
+#listening-studio {
+  --studio-space: calc(100dvh - var(--player-height, 100px) - 32px);
+  max-height: var(--studio-space);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent;
+  padding-inline-end: 4px;
+  scroll-padding-block: 12px;
+}
+#listening-studio > * { flex: none; min-width: 0; }
+#listening-studio:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#studio-toggle,html.mini #immerse { display:none }
+#player-bar .player-right .icon-button { flex: none; color: #eef6ea }
+#player-bar .player-right .icon-button:is(:hover,:focus-visible),
+#studio-toggle[aria-expanded=true] { background: #ffffff23 }
+#player-status { min-width:0; text-align:right; overflow-wrap:anywhere }
+@media (min-width:951px) {
+  #listening-studio { position:sticky; top:16px; align-self:start; }
+}
+@media (max-width:950px) {
+  #studio-toggle { display:inline-grid }
+  #player-bar .player-right {gap:3px}
+  #player-bar #player-status, #player-bar #playing-bars { display:none }
+  #listening-studio { display:none }
+  #listening-studio.dock-open {
+    display:flex;position:fixed;z-index:24;right:12px;
+    bottom:calc(var(--player-height,100px) + 10px);
+    width:min(340px,calc(100vw - 24px));
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 12px 54px #0004;
+    overscroll-behavior:contain;
+  }
+}
+@media (max-width:420px) {
+  #player-bar .player-right .icon-button { width:30px }
+  #player-bar .player-controls {gap:1px!important}
+  #player-bar .player-controls .icon-button {width:30px}
+  #player-bar .player-main {min-width:0}
+}

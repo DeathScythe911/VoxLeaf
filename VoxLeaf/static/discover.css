@@ -1,0 +1,299 @@
+#sidebar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#sidebar .nav-link[hidden],
+#view-discover[hidden] {
+  display: none !important;
+}
+#sidebar .nav-link {
+  flex-shrink: 0;
+}
+#view-discover {
+  container: discover / inline-size;
+  color: var(--ink);
+  padding-bottom: 60px;
+}
+.dc-top,
+.dc-filters,
+.dc-tabs,
+.dc-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dc-top {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.dc-top h1 {
+  font-size: clamp(30px, 4cqw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  margin: 6px 0 0;
+}
+.dc-form {
+  padding: 18px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.dc-form input:not([type="checkbox"]),
+.dc-form select,
+.dc-button,
+.dc-tabs button,
+.dc-get {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 600 13px system-ui;
+  padding: 10px 13px;
+  max-width: 100%;
+}
+.dc-find input[type="search"] {
+  flex: 1;
+  min-width: 100px;
+  font-size: 15px;
+  height: 46px;
+}
+.dc-find button,
+.dc-tabs .chosen,
+.dc-tabs button:hover,
+.dc-button:hover,
+.dc-get:hover {
+  background: #c5ee99;
+  color: #162b21;
+  border-color: transparent;
+}
+.dc-find button {
+  height: 46px;
+  padding-inline: 26px;
+  background: #c5ee99;
+}
+.dc-filters {
+  margin: 12px 0 8px;
+  font-size: 13px;
+}
+.dc-filters label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.dc-filters input[type="number"] {
+  width: 94px;
+}
+.dc-form small,
+.dc-card small,
+.dc-status {
+  opacity: 0.78;
+  font-size: 12px;
+}
+.dc-tabs {
+  margin: 18px 0;
+  gap: 7px;
+}
+.dc-tabs button {
+  border-radius: 30px;
+}
+.dc-tabs button:last-child {
+  margin-left: auto;
+}
+.dc-status:not(:empty) {
+  padding: 10px 0;
+}
+#view-discover h2 {
+  margin: 26px 0 16px;
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(156px, 100%), 1fr));
+  gap: 26px 19px;
+  margin-bottom: 28px;
+}
+.dc-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 6px;
+}
+.dc-face {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  aspect-ratio: 0.69;
+  width: 100%;
+  border: 0;
+  border-radius: 5px 13px 13px 5px;
+  box-shadow: 0 5px 14px #0002;
+  background: linear-gradient(
+    120deg,
+    hsl(var(--tone) 33% 33%),
+    hsl(var(--tone) 43% 16%)
+  );
+  color: #fff6d9;
+  padding: 18px;
+  margin-bottom: 5px;
+}
+.dc-face:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 8px 0 4px #0002,
+    inset 10px 0 2px #fff2;
+  pointer-events: none;
+}
+.dc-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.dc-face.dc-covered img {
+  opacity: 1;
+}
+.dc-face.dc-covered span {
+  visibility: hidden;
+}
+.dc-face:hover {
+  transform: translateY(-2px);
+}
+.dc-name {
+  font:
+    normal 20px/1.22 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dc-author {
+  font: 11px system-ui;
+  letter-spacing: 1px;
+  max-height: 3em;
+  overflow: hidden;
+  margin-top: 13px;
+  border-top: 1px solid #fff7;
+  padding-top: 8px;
+}
+.dc-heart {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #101b20cf;
+  width: 34px;
+  height: 34px;
+  font: 22px/1 system-ui;
+}
+.dc-heart[aria-pressed="true"] {
+  color: #c5ee99;
+}
+.dc-title {
+  border: none;
+  padding: 0;
+  text-align: left;
+  background: none;
+  color: inherit;
+  font: 700 15px/1.35 system-ui;
+}
+.dc-card small,
+.dc-title {
+  white-space: nowrap;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.dc-get {
+  width: 100%;
+  margin-top: auto;
+}
+.discovery-detail p,
+.discover-jobs p {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.discovery-detail button,
+.discover-jobs button {
+  margin: 3px;
+}
+@container discover (max-width:520px) {
+  .dc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .dc-form {
+    padding: 10px;
+  }
+  .dc-filters select {
+    flex: 1 1 43%;
+    min-width: 0;
+  }
+  .dc-find button {
+    padding-inline: 13px;
+  }
+  .dc-tabs button:last-child {
+    margin-left: 0;
+  }
+  .dc-name {
+    font-size: 16px;
+  }
+}
+
+.dc-filters {
+  gap: 9px 12px;
+}
+.dc-filters select,
+.dc-filters input[type="number"] {
+  padding: 8px;
+  font-size: 12px;
+}
+.dc-filters label {
+  font-size: 12px;
+}
+.dc-filters input[type="number"] {
+  width: 83px;
+}
+#view-discover .dc-form small {
+  display: block;
+  line-height: 1.5;
+}
+#view-discover .dc-find input {
+  width: auto;
+}
+.dc-card .dc-face:hover .dc-name {
+  text-decoration: underline;
+}
+.dc-card:focus-within {
+  outline-offset: 4px;
+}
+.discover-jobs section {
+  overflow-wrap: anywhere;
+}
+
+.dc-z-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 3px;
+}
+.dc-z-row select { min-width: 140px; flex: 1; }
+.vx .dc-z-row button { margin: 0; flex: 1; white-space: nowrap; }
