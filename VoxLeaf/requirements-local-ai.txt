@@ -1,0 +1,8 @@
+# Optional local AI speech engines. Never needed to start VoxLeaf with browser voices.
+# kokoro-onnx currently supports Python 3.10-3.13.
+kokoro-onnx>=0.6.1,<0.7
+faster-whisper>=1.1,<2
+huggingface-hub>=0.25,<2
+
+# faster-whisper 1.2.1 passes metadata_errors, removed by PyAV 19.
+av==16.1.0

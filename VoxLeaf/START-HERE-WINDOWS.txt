@@ -1,0 +1,19 @@
+VoxLeaf v3 — Whole-book audio preloading and exact-position bookmarks
+
+Stop the old VoxLeaf server (Ctrl+C).
+
+Open PowerShell inside THIS extracted VoxLeaf folder, then run:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\Update-Existing-VoxLeaf.ps1 -Target "G:\SSDownload\VoxLeaf_Audiobook_Website\VoxLeaf"
+
+Then run from your ORIGINAL installation:
+
+cd "G:\SSDownload\VoxLeaf_Audiobook_Website\VoxLeaf"
+.\start-windows.ps1
+
+Open http://127.0.0.1:8000 and press Ctrl+Shift+R.
+Open a book, choose Kokoro, and click "Prepare entire book".
+Your existing library, settings, database and .venv are preserved.
+
+See README.md for storage estimates, model requirements, and how bookmarks work.

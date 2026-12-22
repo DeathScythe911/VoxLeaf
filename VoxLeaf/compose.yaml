@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: 'true'
+      DATA_DIR: /app/data
+      ENABLE_GOOGLE_CLOUD: 'false'
+      MAX_UPLOAD_MB: '20'
+      MAX_USER_STORAGE_MB: '200'
+      MAX_USER_AUDIO_MB: '2048'
+      MAX_PRELOAD_AUDIO_MB: '2048'
+      ENABLE_GUEST: 'false'
+      OMP_NUM_THREADS: '2'
+    volumes:
+      - voxleaf_data:/app/data
+    expose:
+      - '8000'
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 6g
+    cpus: 3
+    pids_limit: 128
+    stop_grace_period: 60s
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env to your DNS hostname}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+volumes:
+  voxleaf_data:
+  caddy_data:
+  caddy_config:

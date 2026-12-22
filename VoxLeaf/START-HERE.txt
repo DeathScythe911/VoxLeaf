@@ -1,0 +1,8 @@
+VoxLeaf engineering update — 18 November 2026
+
+Read README.md, then docs/VERIFICATION.md for passed tests and limitations.
+Windows: start-windows.ps1; setup-offline-ai.ps1 installs free AI models once.
+Public hosting: docs/DEPLOYMENT.md; sh scripts/deploy.sh on your provisioned VPS.
+Google Cloud is disabled by default. Model weights are downloaded separately.
+No public site was deployed and no paid resource was activated in this session.
+Existing-data updates: stop server, back up data/.env and follow deployment docs.

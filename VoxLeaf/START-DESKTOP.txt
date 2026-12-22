@@ -1,0 +1,35 @@
+VoxLeaf Desktop for Windows and Linux
+
+Extract the entire ZIP into a folder you plan to keep. Each person installs
+their own copy. The installer adds VoxLeaf to their Start or Applications menu.
+Your computer does not need to stay on for friends to use their own copies.
+
+WINDOWS 10/11 (64-bit x86)
+1. Install Python 3.12 (64-bit), including the Python launcher.
+2. Double-click Install-VoxLeaf.cmd in the extracted VoxLeaf folder.
+3. Open VoxLeaf from the Start menu. Choose the guest option or create a local
+   account. A local account works without email verification or an online service.
+
+LINUX (modern x86-64 desktop, such as Ubuntu 24.04 or Debian 13)
+1. On Ubuntu/Debian, install the system prerequisites:
+   sudo apt install python3 python3-venv libxcb-cursor0 libnss3 libgbm1 ffmpeg
+2. In a terminal from the extracted VoxLeaf folder, run:
+   sh install-voxleaf.sh
+3. Open VoxLeaf from the applications menu, or run sh start-desktop.sh.
+
+The one-time setup needs internet and at least 3 GB of free disk space for Python
+packages and the Kokoro/Whisper downloads. Once installed, local narration and
+voice processing do not need internet. No hosting, credit card, domain, or
+paid API key is required. Windows can optionally use FFmpeg on PATH for MP3
+compression. Otherwise Kokoro audio is cached as WAV.
+
+The ZIP contains the app and setup scripts. It does not contain Python,
+downloaded models, or a signed standalone executable. Keep the extracted
+folder because the application shortcut points to it.
+
+Library, bookmarks, accounts and cached audio are stored on this device.
+They do not synchronize between friends or computers. To reuse a library on
+the same computer, read docs/DESKTOP.md before moving or copying its database.
+
+Linux was smoke-tested in the Qt desktop runtime. Windows setup and playback
+have not been run on a Windows machine. See docs/DESKTOP.md for details.
