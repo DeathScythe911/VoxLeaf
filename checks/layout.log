@@ -1,0 +1,8 @@
+Linux Qt offscreen
+QRhiGles2: Failed to create context
+Failed to create RHI for backend: OpenGL
+[9:18:1222/173007.830468:ERROR:../../../qtwebengine/src/3rdparty/chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[9:22:1222/173007.928833:ERROR:../../../qtwebengine/src/3rdparty/chromium/net/base/address_tracker_linux.cc:222] Could not create NETLINK socket: Operation not permitted (1)
+[9:16:1222/173007.948076:ERROR:../../../qtwebengine/src/3rdparty/chromium/device/udev_linux/udev_watcher.cc:51] Failed to initialize a udev monitor.
+GPUInfo not initialized on GpuInfoUpdate
+PASS
