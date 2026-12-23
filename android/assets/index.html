@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';script-src https://voxleaf.invalid;style-src https://voxleaf.invalid 'unsafe-inline';img-src https://voxleaf.invalid"
+    />
+    <title>VoxLeaf</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header>
+      <img src="logo.svg" width="32" height="32" /><b>voxleaf<em>.</em></b
+      ><button id="add" class="primary">＋ Add book</button>
+    </header>
+    <main></main>
+    <div id="controls" hidden></div>
+    <nav></nav>
+    <div id="veil" hidden><section id="sheet"></section></div>
+    <div id="notice" role="status" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
