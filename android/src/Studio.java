@@ -20,6 +20,8 @@ import java.util.zip.*;
 import org.json.*;
 
 public class Studio extends Activity {
+  // This host is resolved only by our asset handler, never through DNS.
+  static final String HOME = "https://voxleaf.invalid/index.html";
   WebView web;
   SharedPreferences db;
   File root;
@@ -44,6 +46,7 @@ public class Studio extends Activity {
               w.getSystemWindowInsetBottom());
           return w.consumeSystemWindowInsets();
         });
+    web.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
     web.getSettings().setJavaScriptEnabled(true);
     web.getSettings().setAllowFileAccess(false);
     web.getSettings().setAllowContentAccess(false);
@@ -51,20 +54,28 @@ public class Studio extends Activity {
     web.addJavascriptInterface(new Bridge(), "Phone");
     web.setWebViewClient(
         new WebViewClient() {
+          @Override
           public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-            return true;
+            return !r.isForMainFrame() || !HOME.equals(r.getUrl().toString());
           }
 
+          @Override
           public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             String u = r.getUrl().toString();
             try {
-              if (u.matches("https://voxleaf.invalid/(app.js|app.css|logo.svg)"))
-                return new WebResourceResponse(
-                    u.endsWith(".js")
-                        ? "application/javascript"
-                        : u.endsWith(".css") ? "text/css" : "image/svg+xml",
-                    "UTF-8",
-                    getAssets().open(r.getUrl().getLastPathSegment()));
+              if (r.isForMainFrame() && HOME.equals(u)) {
+                return asset("index.html", "text/html");
+              }
+              if (!r.isForMainFrame()) {
+                switch (u) {
+                  case "https://voxleaf.invalid/app.js":
+                    return asset("app.js", "application/javascript");
+                  case "https://voxleaf.invalid/app.css":
+                    return asset("app.css", "text/css");
+                  case "https://voxleaf.invalid/logo.svg":
+                    return asset("logo.svg", "image/svg+xml");
+                }
+              }
               if (u.matches("https://voxleaf.invalid/g/[0-9]{1,7}")
                   && "true".equals(db.getString("uicovers", "false"))) {
                 String id = r.getUrl().getLastPathSegment();
@@ -99,20 +110,49 @@ public class Studio extends Activity {
                         new File(root, r.getUrl().getLastPathSegment() + "/cover")));
             } catch (Exception ignored) {
             }
-            return new WebResourceResponse("text/plain", "UTF-8", null);
+            // A null stream is an invalid WebView response. Never fall back to the network.
+            return new WebResourceResponse(
+                "text/plain",
+                "UTF-8",
+                404,
+                "Not Found",
+                Collections.emptyMap(),
+                new ByteArrayInputStream(
+                    "Missing local resource".getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+          }
+
+          private WebResourceResponse asset(String file, String mime) throws IOException {
+            return new WebResourceResponse(
+                mime,
+                "UTF-8",
+                200,
+                "OK",
+                Collections.singletonMap("Cache-Control", "no-store"),
+                getAssets().open(file));
+          }
+
+          @Override
+          public void onPageFinished(WebView v, String url) {
+            if (HOME.equals(url) && !isFinishing() && !isDestroyed()) {
+              v.evaluateJavascript(
+                  "Boolean(document.querySelector('nav button'))",
+                  result -> {
+                    if (!"true".equals(result) && !isFinishing() && !isDestroyed()) {
+                      new AlertDialog.Builder(Studio.this)
+                          .setTitle("VoxLeaf could not start")
+                          .setMessage(
+                              "The built-in reader did not load. Retry or update Android System"
+                                  + " WebView. Your books are still saved.")
+                          .setPositiveButton("Retry", (dialog, which) -> v.loadUrl(HOME))
+                          .setNegativeButton("Close", (dialog, which) -> finish())
+                          .show();
+                    }
+                  });
+            }
           }
         });
     setContentView(web);
-    try {
-      web.loadDataWithBaseURL(
-          "https://voxleaf.invalid/",
-          new String(Book.read(getAssets().open("index.html"), 500000), "UTF-8"),
-          "text/html",
-          "UTF-8",
-          null);
-    } catch (Exception e) {
-      finish();
-    }
+    web.loadUrl(HOME);
   }
 
   public void onBackPressed() {
