@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.voxleaf.pocket" android:versionCode="200" android:versionName="2.0.0-beta1">
+<uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-feature android:name="android.hardware.microphone" android:required="false"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+<queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+<application android:label="VoxLeaf" android:icon="@drawable/book" android:allowBackup="false" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar">
+<activity android:name=".Studio" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<activity android:name=".Pocket" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:exported="false"/>
+<service android:name=".Playback" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+<service android:name=".Listen" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+</application></manifest>

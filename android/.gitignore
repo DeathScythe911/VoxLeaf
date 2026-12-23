@@ -1,0 +1,12 @@
+*.jks
+*.p12
+*.keystore
+*.apk
+*.idsig
+*.log
+*.png
+.env
+out/
+check/
+deps/
+testbook.json
