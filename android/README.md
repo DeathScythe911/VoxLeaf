@@ -1,4 +1,4 @@
-# VoxLeaf for Android · 2.0.0 beta 1
+# VoxLeaf for Android · 2.0.0 beta 2
 
 A standalone Android reader based on VoxLeaf Studio 1.4.2. It uses the original Pocket application ID, transfer protocol and signing identity. Installing over the original signed Pocket app should preserve paired chapters. Keep the original documents and a copy of any desktop data. Android app storage is local and uninstallation removes it.
 
