@@ -119,3 +119,15 @@ assert results == [dict(id=APP_ID,book=dict(title="Leaves",mode="reading")),None
 """
     subprocess.run([sys.executable, '-c', script], timeout=25, check=True,
                    env=dict(os.environ, QT_QPA_PLATFORM='offscreen'))
+
+
+def test_launcher_pid_is_optional(monkeypatch):
+    import os
+    monkeypatch.setenv('VOXLEAF_LAUNCHER_PID', '21230')
+    monkeypatch.delenv('VOXLEAF_MANAGED', raising=False)
+    assert rpc.activity_pid(True) == os.getpid()
+    monkeypatch.setenv('VOXLEAF_MANAGED', 'yes')
+    assert rpc.activity_pid(False) == os.getpid()
+    assert rpc.activity_pid(True) == 21230
+    monkeypatch.setenv('VOXLEAF_LAUNCHER_PID', 'bad')
+    assert rpc.activity_pid(True) == os.getpid()

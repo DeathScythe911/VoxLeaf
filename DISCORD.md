@@ -1,6 +1,6 @@
 # VoxLeaf and Discord
 
-Studio 1.4.5 adds optional Rich Presence for Windows and Linux. Sharing starts off. Android beta 3 can send activity through your desktop on the same network.
+Studio 1.4.6 adds optional Rich Presence for Windows and Linux. Sharing starts off. Android beta 3 can send activity through your desktop on the same network.
 
 ## Set up the desktop
 
@@ -13,7 +13,9 @@ The desktop sends a title, author if known, chapter, approximate progress by cha
 
 ## Checking activity
 
-In 1.4.5 the reader displays Discord status under the author. Earlier builds lost the activity object when passing it from Qt WebEngine to Python. The reader now passes JSON and requests the registered voxleaf image. Fully quit older versions from the tray before launching the new build. If the app is waiting, check Discord is running under the same desktop account. If Discord accepted the activity but friends cannot see it, check Discord activity privacy and the custom ID override.
+If you see “Discord off” beneath the author, select Enable sharing and review the confirmation. To check the connection without opening a book, turn on Share activity in Settings and select Test Discord for 30 seconds. The sample clears when you leave Settings, stop the test or the timer expires. If Discord only shows the launcher name, try Advanced → Use Windows launcher for activity and repeat the test.
+
+The reader displays Discord status under the author. Earlier builds lost the activity object when passing it from Qt WebEngine to Python. The reader now passes JSON and requests the registered voxleaf image. Fully quit older versions from the tray before launching the new build. If the app is waiting, check Discord is running under the same desktop account. If Discord accepted the activity but friends cannot see it, check Discord activity privacy and the custom ID override.
 
 ## Android via a nearby computer
 

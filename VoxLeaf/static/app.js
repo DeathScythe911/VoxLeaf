@@ -1178,7 +1178,7 @@ document.addEventListener("DOMContentLoaded",()=>initialize().catch(err=>{consol
 // Invoked only by the desktop window. Never send an API request for presence.
 window.voxleafPresence = (() => {
   const defaultDiscordId = '1588578193512599615'; // Public application ID, kept as a string.
-  let owner, prefs, card, privacy;
+  let owner, prefs, card, privacy, testUntil = 0;
   const persist = () => safeStorage.setItem('discord.v1.' + owner, JSON.stringify(prefs));
   function setup() {
     card = document.createElement('section');
@@ -1188,7 +1188,11 @@ window.voxleafPresence = (() => {
       <h2>Discord Rich Presence</h2>
       <p>Share your book title, author, chapter and session time with Discord. Keep Discord desktop open.</p>
       <label class="settings-row">Share activity <input type="checkbox" id="dc-on"></label>
-      <details id="dc-advanced"><summary>Advanced · Custom Discord app</summary>
+      <button id="dc-test" class="btn btn-outline-dark btn-sm" type="button" disabled>Test Discord for 30 seconds</button>
+      <p>Shows a sample activity on Discord without your book details. Open Discord to check your profile.</p>
+      <details id="dc-advanced"><summary>Advanced · Discord connection</summary>
+        <label class="settings-row">Use Windows launcher for activity <input type="checkbox" id="dc-launcher"></label>
+        <p>Try this if Discord shows the launcher instead of your book. Applies to the Windows installer only.</p>
         <label>Application ID override
           <input type="text" inputmode="numeric" maxlength="20" id="dc-id" placeholder="${defaultDiscordId}" autocomplete="off">
         </label>
@@ -1209,7 +1213,25 @@ window.voxleafPresence = (() => {
     const indicator = document.createElement('small');
     indicator.id = 'dc-live';
     indicator.hidden = true;
-    $('#reader-book-author').after(privacy, indicator);
+    const enable = document.createElement('button');
+    enable.id = 'dc-enable';
+    enable.type = 'button';
+    enable.className = 'btn btn-outline-dark btn-sm';
+    enable.textContent = 'Discord off · Enable sharing';
+    enable.hidden = true;
+    enable.onclick = () => {
+      if (!state.user || owner !== state.user.id || !state.book || prefs.on) return;
+      if (!confirm('Share your book title, author, chapter, progress and session time on Discord? This applies to future books too. You can hide individual books or turn sharing off in Settings.')) return;
+      $('#dc-on').checked = true;
+      $('#dc-read').checked = true;
+      card.oninput();
+    };
+    $('#reader-book-author').after(enable, privacy, indicator);
+    $('#dc-test').onclick = () => {
+      if (!prefs.on) return;
+      testUntil = testUntil > Date.now() ? 0 : Date.now() + 30000;
+      $('#dc-test').textContent = testUntil ? 'Stop test' : 'Test Discord for 30 seconds';
+    };
     const rotate = () => {
       prefs.key = Array.from(crypto.getRandomValues(new Uint8Array(16)), x=>x.toString(16).padStart(2,'0')).join('');
       $('#dc-key').textContent = prefs.key;
@@ -1219,6 +1241,9 @@ window.voxleafPresence = (() => {
     card.oninput = () => {
       prefs.id = $('#dc-id').value.trim();
       prefs.on = $('#dc-on').checked;
+      prefs.launcher = $('#dc-launcher').checked;
+      $('#dc-test').disabled = !prefs.on;
+      if (!prefs.on) testUntil = 0;
       prefs.read = $('#dc-read').checked;
       prefs.phone = $('#dc-phone').checked;
       if (prefs.phone && !prefs.key) rotate();
@@ -1234,24 +1259,30 @@ window.voxleafPresence = (() => {
   return (status, address='') => {
     if (!state.user) {
       owner = null;
-      if (card) card.hidden = privacy.hidden = $('#dc-live').hidden = true;
+      testUntil = 0;
+      if (card) card.hidden = privacy.hidden = $('#dc-live').hidden = $('#dc-enable').hidden = true;
       return null;
     }
     if (!card) setup();
     if (owner !== state.user.id) {
       owner = state.user.id;
+      testUntil = 0;
       prefs = {on:false, read:true, phone:false, id:'', private:{}};
       try {Object.assign(prefs, JSON.parse(safeStorage.getItem('discord.v1.'+owner)));} catch {}
       card.hidden = false;
       $('#dc-advanced').open = false;
       $('#dc-id').value = prefs.id;
-      for (const k of ['on','read','phone']) $('#dc-'+k).checked = prefs[k];
+      for (const k of ['on','read','phone','launcher']) $('#dc-'+k).checked = prefs[k];
       $('#dc-pair').hidden = !prefs.phone;
       $('#dc-pair').open = false;
       $('#dc-key').textContent = prefs.key || '';
     }
     $('#dc-address').textContent = address;
     $('#dc-status').textContent = prefs.on ? status : 'Off';
+    if ($('#view-settings').hidden || !prefs.on || Date.now() >= testUntil) testUntil = 0;
+    $('#dc-test').disabled = !prefs.on;
+    $('#dc-test').textContent = testUntil ? 'Stop test (' + Math.ceil((testUntil-Date.now())/1000) + 's)' : 'Test Discord for 30 seconds';
+    $('#dc-enable').hidden = !!prefs.on;
     privacy.hidden = !prefs.on;
     privacy.firstChild.checked = !!prefs.private[state.book?.id];
     const live = $('#dc-live');
@@ -1260,7 +1291,11 @@ window.voxleafPresence = (() => {
     const reason = privacy.firstChild.checked ? 'Private book' : state.paused ? 'Paused' :
       !state.playing && !prefs.read ? 'Listening only' : status;
     live.textContent = ' · Discord · ' + reason;
-    const result = {id:prefs.id || defaultDiscordId, key:prefs.phone ? prefs.key : ''};
+    const result = {id:prefs.id || defaultDiscordId, launcher:!!prefs.launcher, key:prefs.phone ? prefs.key : ''};
+    if (testUntil) {
+      result.book = {title:'VoxLeaf', mode:'reading', chapter:'Discord connection test'};
+      return result;
+    }
     if (!state.book || !state.chapter || privacy.firstChild.checked || $('#view-reader').hidden ||
         state.paused || (!state.playing && (!prefs.read || document.hidden))) return result;
     const part = state.chapter.segments.length;

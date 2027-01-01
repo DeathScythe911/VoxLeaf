@@ -147,7 +147,7 @@ func start() error {
 			}
 			return nil
 		}
-		fmt.Fprintln(out, "Checking VoxLeaf Studio 1.4.5 files. Keep this window open. Missing components will be installed.")
+		fmt.Fprintln(out, "Checking VoxLeaf Studio 1.4.6 files. Keep this window open. Missing components will be installed.")
 		if e = repairBundle(root); e != nil {
 			return e
 		}
@@ -169,7 +169,7 @@ func start() error {
 			return e
 		}
 		if !matchesBundle(root) {
-			return fmt.Errorf("Studio 1.4.5 file verification failed. Close VoxLeaf and retry.")
+			return fmt.Errorf("Studio 1.4.6 file verification failed. Close VoxLeaf and retry.")
 		}
 		if e = os.WriteFile(ready, []byte(release), 0600); e != nil {
 			return e
@@ -187,7 +187,7 @@ func start() error {
 	}
 	key := hex.EncodeToString(secret[:])
 	launcher, _ := os.Executable()
-	c.Env = append(os.Environ(), "VOXLEAF_REMOVE_KEY="+key, "VOXLEAF_MANAGED=yes", "VOXLEAF_LAUNCHER="+launcher)
+	c.Env = append(os.Environ(), "VOXLEAF_REMOVE_KEY="+key, "VOXLEAF_MANAGED=yes", "VOXLEAF_LAUNCHER="+launcher, fmt.Sprintf("VOXLEAF_LAUNCHER_PID=%d", os.Getpid()))
 	if len(os.Args) > 1 && os.Args[1] == "--minimized" {
 		c.Args = append(c.Args, "--minimized")
 	}

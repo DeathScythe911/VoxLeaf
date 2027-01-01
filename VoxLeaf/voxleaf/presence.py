@@ -113,6 +113,14 @@ class Relay:
             return self.latest
 
 
+def activity_pid(use_launcher):
+    if use_launcher and os.getenv('VOXLEAF_MANAGED') == 'yes':
+        pid = os.getenv('VOXLEAF_LAUNCHER_PID', '')
+        if re.fullmatch(r'[1-9][0-9]{0,9}', pid) and int(pid) < 2**32:
+            return int(pid)
+    return os.getpid()
+
+
 class Presence:
     def __init__(self):
         from PySide6.QtNetwork import QLocalSocket
@@ -127,6 +135,7 @@ class Presence:
         self.status = 'Off'
         self.retry = self.deadline = self.next_send = 0
         self.index = 0
+        self.pid = os.getpid()
 
     def handshake(self):
         self.pipe.write(frame(0, {'v': 1, 'client_id': self.client}))
@@ -134,7 +143,7 @@ class Presence:
     def send(self, value):
         self.nonce = uuid.uuid4().hex
         self.pipe.write(frame(1, {'cmd': 'SET_ACTIVITY', 'args': {
-            'pid': os.getpid(), 'activity': value}, 'nonce': self.nonce}))
+            'pid': self.pid, 'activity': value}, 'nonce': self.nonce}))
 
     def read(self):
         self.buffer += bytes(self.pipe.readAll())
@@ -185,8 +194,10 @@ class Presence:
             self.close()
             self.status = 'Enter your Discord Application ID' if data else 'Off'
             return
-        if self.client != data['id']:
+        pid = activity_pid(data.get('launcher', False))
+        if self.client != data['id'] or self.pid != pid:
             self.close()
+            self.pid = pid
             self.client = data['id']
             self.retry = 0
         try:
@@ -208,7 +219,10 @@ class Presence:
         session = (book['title'], book['mode'], book is phone)
         if self.session != session:
             self.session, self.started = session, int(time.time())
-            self.reset()
+            if self.ready and self.sent and not self.deadline:
+                self.sent = None
+            else:
+                self.reset()
         if self.deadline and now > self.deadline:
             self.reset()
         if self.pipe.state() == self.pipe.LocalSocketState.UnconnectedState:
