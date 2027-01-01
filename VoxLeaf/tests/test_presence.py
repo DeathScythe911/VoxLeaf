@@ -87,3 +87,35 @@ def test_metadata_allowlist():
     assert len(value['details'].encode()) <= 128
     assert value['type'] == 2 and value['timestamps']['start'] == 123
     assert 'secret' not in str(value)
+
+
+def test_voxleaf_artwork():
+    book = dict(title='Leaves', mode='reading')
+    assert rpc.activity(book, 123, rpc.APP_ID)['assets']['large_image'] == 'voxleaf'
+    assert 'assets' not in rpc.activity(book, 123, '123456789123456789')
+
+
+def test_qt_reader_bridge():
+    pytest.importorskip('PySide6.QtWebEngineCore')
+    import subprocess, os, sys
+    # Isolate QApplication from the QCoreApplication in test_ipc.
+    script = """
+from PySide6.QtWidgets import QApplication
+from PySide6.QtWebEngineCore import QWebEnginePage
+from PySide6.QtCore import QTimer
+from voxleaf.presence import poll_reader, APP_ID
+app = QApplication([])
+page = QWebEnginePage()
+results = []
+def check(ok):
+    poll_reader(page, 'Ready', 'local', results.append)
+    poll_reader(page, 'Off', 'local', lambda obj: (results.append(obj),app.quit()))
+page.loadFinished.connect(check)
+page.setHtml('''<script>window.voxleafPresence = (s, addr) =>
+    s === "Off" ? null : {id:"1588578193512599615", book:{title:"Leaves",mode:"reading"}};</script>''')
+QTimer.singleShot(12000,app.quit)
+app.exec()
+assert results == [dict(id=APP_ID,book=dict(title="Leaves",mode="reading")),None], results
+"""
+    subprocess.run([sys.executable, '-c', script], timeout=25, check=True,
+                   env=dict(os.environ, QT_QPA_PLATFORM='offscreen'))

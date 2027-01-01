@@ -147,7 +147,7 @@ func start() error {
 			}
 			return nil
 		}
-		fmt.Fprintln(out, "Checking VoxLeaf Studio 1.4.4 files. Keep this window open. Missing components will be installed.")
+		fmt.Fprintln(out, "Checking VoxLeaf Studio 1.4.5 files. Keep this window open. Missing components will be installed.")
 		if e = repairBundle(root); e != nil {
 			return e
 		}
@@ -169,7 +169,7 @@ func start() error {
 			return e
 		}
 		if !matchesBundle(root) {
-			return fmt.Errorf("Studio 1.4.4 file verification failed. Close VoxLeaf and retry.")
+			return fmt.Errorf("Studio 1.4.5 file verification failed. Close VoxLeaf and retry.")
 		}
 		if e = os.WriteFile(ready, []byte(release), 0600); e != nil {
 			return e

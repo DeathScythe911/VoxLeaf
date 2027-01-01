@@ -1,6 +1,6 @@
 # VoxLeaf and Discord
 
-Studio 1.4.4 adds optional Rich Presence for Windows and Linux. Sharing starts off. Android beta 3 can send activity through your desktop on the same network.
+Studio 1.4.5 adds optional Rich Presence for Windows and Linux. Sharing starts off. Android beta 3 can send activity through your desktop on the same network.
 
 ## Set up the desktop
 
@@ -10,6 +10,10 @@ Studio 1.4.4 adds optional Rich Presence for Windows and Linux. Sharing starts o
 4. To exclude a book before it is ever shared, disable silent reading and open the book without starting narration, and select Hide this book from Discord before starting playback. That choice persists in the local reader profile. Disabling sharing does not erase activity Discord has already recorded.
 
 The desktop sends a title, author if known, chapter, approximate progress by chapter and passage, mode and session start. It does not send covers, paths, book text, audio, credentials or library contents. Reading appears in the activity details because Discord has no dedicated reading type. Leaving the reader, pausing or hiding the book clears desktop activity. If Android sharing is enabled, phone activity can then take its place. Closing VoxLeaf disconnects.
+
+## Checking activity
+
+In 1.4.5 the reader displays Discord status under the author. Earlier builds lost the activity object when passing it from Qt WebEngine to Python. The reader now passes JSON and requests the registered voxleaf image. Fully quit older versions from the tray before launching the new build. If the app is waiting, check Discord is running under the same desktop account. If Discord accepted the activity but friends cannot see it, check Discord activity privacy and the custom ID override.
 
 ## Android via a nearby computer
 

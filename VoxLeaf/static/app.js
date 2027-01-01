@@ -1206,7 +1206,10 @@ window.voxleafPresence = (() => {
     privacy = document.createElement('label');
     privacy.id = 'dc-privacy';
     privacy.innerHTML = '<input type="checkbox"> Hide this book from Discord';
-    $('#reader-book-author').after(privacy);
+    const indicator = document.createElement('small');
+    indicator.id = 'dc-live';
+    indicator.hidden = true;
+    $('#reader-book-author').after(privacy, indicator);
     const rotate = () => {
       prefs.key = Array.from(crypto.getRandomValues(new Uint8Array(16)), x=>x.toString(16).padStart(2,'0')).join('');
       $('#dc-key').textContent = prefs.key;
@@ -1231,7 +1234,7 @@ window.voxleafPresence = (() => {
   return (status, address='') => {
     if (!state.user) {
       owner = null;
-      if (card) card.hidden = privacy.hidden = true;
+      if (card) card.hidden = privacy.hidden = $('#dc-live').hidden = true;
       return null;
     }
     if (!card) setup();
@@ -1251,7 +1254,12 @@ window.voxleafPresence = (() => {
     $('#dc-status').textContent = prefs.on ? status : 'Off';
     privacy.hidden = !prefs.on;
     privacy.firstChild.checked = !!prefs.private[state.book?.id];
+    const live = $('#dc-live');
+    live.hidden = !prefs.on;
     if (!prefs.on) return null;
+    const reason = privacy.firstChild.checked ? 'Private book' : state.paused ? 'Paused' :
+      !state.playing && !prefs.read ? 'Listening only' : status;
+    live.textContent = ' · Discord · ' + reason;
     const result = {id:prefs.id || defaultDiscordId, key:prefs.phone ? prefs.key : ''};
     if (!state.book || !state.chapter || privacy.firstChild.checked || $('#view-reader').hidden ||
         state.paused || (!state.playing && (!prefs.read || document.hidden))) return result;

@@ -39,12 +39,31 @@ def line(value):
     return ' '.join(str(value).split()).encode()[:126].decode(errors='ignore')
 
 
-def activity(info, started):
+APP_ID = '1588578193512599615'
+
+
+def poll_reader(page, status, address, callback):
+    # PySide6 6.11 returns '' for JS objects. Cross the Qt boundary as JSON.
+    args = json.dumps(status) + ',' + json.dumps(address)
+    script = 'JSON.stringify(window.voxleafPresence?.(' + args + ') ?? null)'
+
+    def receive(raw):
+        try:
+            decoded = json.loads(raw) if raw else None
+        except (ValueError, TypeError, RecursionError):
+            decoded = None
+        callback(decoded if isinstance(decoded, dict) else None)
+    page.runJavaScript(script, 0, receive)
+
+
+def activity(info, started, client=APP_ID):
     listening = info['mode'] == 'listening'
     title = ('Listening to ' if listening else 'Reading ') + info['title']
     sub = ' · '.join(x for x in (info.get('chapter'), info.get('author')) if x)
     result = {'type': 2 if listening else 0, 'details': line(title),
               'timestamps': {'start': started}}
+    if client == APP_ID:
+        result['assets'] = {'large_image': 'voxleaf', 'large_text': 'VoxLeaf Studio'}
     if sub:
         result['state'] = line(sub) if len(line(sub)) >= 2 else 'Chapter ' + line(sub)
     return result
@@ -196,7 +215,7 @@ class Presence:
             if now < self.retry:
                 return
             self.reset()
-            self.status = 'Waiting for Discord desktop'
+            self.status = 'Waiting for Discord · start the desktop app and sign in'
             paths = list(endpoints())
             self.retry = now + 3
             for i in range(len(paths)):
@@ -207,7 +226,7 @@ class Presence:
                 if self.pipe.state() != self.pipe.LocalSocketState.UnconnectedState:
                     break
         if self.ready:
-            value = activity(book, self.started)
+            value = activity(book, self.started, self.client)
             if value != self.sent and (not self.sent or now >= self.next_send):
                 self.send(value)
                 self.sent, self.next_send = value, now+5

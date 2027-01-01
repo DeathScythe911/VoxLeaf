@@ -1,4 +1,4 @@
-# VoxLeaf Studio 1.4.4
+# VoxLeaf Studio 1.4.5
 
 [Discord Rich Presence setup](DISCORD.md) · [Android Studio beta 3](android/)
 
