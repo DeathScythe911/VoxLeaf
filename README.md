@@ -4,6 +4,12 @@
 
 VoxLeaf is a Windows and Linux ebook reader and audiobook player with local Kokoro narration, Whisper voice commands, chapter preparation, bookmarks and book discovery.
 
+## Watch VoxLeaf in action
+
+See the Windows and Linux reader in 72 seconds. Turn on sound to hear Kokoro narrate a passage.
+
+https://github.com/user-attachments/assets/422d75b4-2b36-48ca-8bde-2a0e210ef185
+
 ## Install
 
 - **Windows x64** — Download the unsigned launcher from [Releases](https://github.com/DeathScythe911/VoxLeaf/releases). Internet access is needed for missing models and dependencies. Quit older versions from the system tray before upgrading.
