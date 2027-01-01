@@ -6,7 +6,7 @@ js=r"""(async()=>{
  const wait=ms=>new Promise(res=>setTimeout(res,ms));
  await wait(600); await startGuest();await wait(400);
  const assert=(b,t)=>{if(!b)throw Error(t)};
- assert(document.documentElement.dataset.studioReady==='1.4.2' && $('#studio-library-tools .studio-version').offsetWidth,'version');
+ assert(document.documentElement.dataset.studioReady==='1.4.3' && $('#studio-library-tools .studio-version').offsetWidth,'version');
  Studio.put('onlineCovers',false);
  $('[data-nav="discover"]').click();await wait(450);
  assert($('.dc-card')?.offsetWidth,'discover open');
@@ -257,7 +257,7 @@ s=s[:s.index('                page.runJavaScript(',s.index('def check_page('))]+
                         view.grab(QRect(x-18,y-16,w+36,h+32)).save('../VoxLeaf-Bookshelf.png')
                         page.runJavaScript("window.out=''")
                     elif value=='dockshot':
-                        view.grab().save('../Studio-1.4.2-Reader.png')
+                        view.grab().save('../Studio-1.4.3-Reader.png')
                         page.runJavaScript("window.out=''")
                     elif value=='toolshot':
                         view.grab().save('../tools.png')

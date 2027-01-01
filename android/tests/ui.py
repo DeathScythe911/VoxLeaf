@@ -32,6 +32,15 @@ with sync_playwright() as api:
   assert page.locator('#sheet .list').count()==6;page.locator('#sheet .list').first.click()
   click('Bookmarks');page.locator('#sheet .list').click();assert page.evaluate('ms')==3456
   page.locator('[aria-label=Studio]').click();click('Prepare chapter');assert page.evaluate("calls.filter(x=>x[0]!=='state').at(-1)[0]")=='prepare'
+  page.evaluate("settings()")
+  page.get_by_placeholder("PC address",exact=False).fill("192.168.1.8")
+  page.get_by_placeholder("32-character pairing key").fill("a"*32)
+  click("Share via PC")
+  assert page.evaluate("get('dcOn',false)")
+  click("Hide this book from Discord")
+  assert page.evaluate("get('dcHide00f1',false)")
+  click("Stop sharing to PC")
+  assert not page.evaluate("get('dcOn',true)")
   page.evaluate('back();back()');click('Discover');fit()
   print('passed',width,height,flush=True);page.close()
  assert not errors,errors

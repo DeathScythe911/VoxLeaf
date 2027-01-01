@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-const release = "studio-1.4.2"
+const release = "studio-1.4.3"
 
 func installed(root string) bool {
 	b, err := os.ReadFile(filepath.Join(root, "installed"))

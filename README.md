@@ -1,4 +1,6 @@
-# VoxLeaf Studio 1.4.2
+# VoxLeaf Studio 1.4.3
+
+[Discord Rich Presence setup](DISCORD.md) · [Android Studio beta 3](android/)
 
 VoxLeaf is a Windows and Linux ebook reader and audiobook player with local Kokoro narration, Whisper voice commands, chapter preparation, bookmarks and book discovery.
 

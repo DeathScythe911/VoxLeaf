@@ -186,7 +186,7 @@ public class Listen extends Service {
   int pos, ms;
   volatile int serial;
   float rate = 1;
-  boolean playing;
+  volatile boolean playing;
   long sleep;
   Handler h = new Handler(Looper.getMainLooper());
   PowerManager.WakeLock lock;
@@ -252,6 +252,7 @@ public class Listen extends Service {
         new Runnable() {
           public void run() {
             if (playing) {
+              Discord.pulse(db, id, title, "listening", "Passage " + (pos + 1));
               save();
               if (sleep > 0 && SystemClock.elapsedRealtime() >= sleep) {
                 sleep = 0;

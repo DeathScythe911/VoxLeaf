@@ -368,3 +368,9 @@ html.mini #player-bar {
   #player-bar .player-controls .icon-button {width:30px}
   #player-bar .player-main {min-width:0}
 }
+
+#discord-settings { min-width:0; overflow-wrap:anywhere }
+#dc-id { display:block; width:100%; margin:.5rem 0; padding:.7rem; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.7rem }
+#dc-key { display:block; user-select:all; margin:1rem 0 }
+#dc-privacy { font-size:.85rem; cursor:pointer }
+#dc-pair summary { cursor:pointer; font-weight:bold }

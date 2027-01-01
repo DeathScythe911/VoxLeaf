@@ -379,6 +379,12 @@ public class Studio extends Activity {
     }
 
     @JavascriptInterface
+    public void reading(String id, String title, String chapter) {
+      if (Listen.live == null || !Listen.live.playing)
+        Discord.pulse(db, id, title, "reading", chapter);
+    }
+
+    @JavascriptInterface
     public String books() {
       JSONArray a = new JSONArray();
       for (Map.Entry<String, ?> e : db.getAll().entrySet())

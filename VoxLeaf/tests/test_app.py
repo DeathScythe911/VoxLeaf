@@ -417,11 +417,11 @@ def test_desktop_upgrade_uses_versioned_uncached_assets(monkeypatch):
     from voxleaf import config
     monkeypatch.setattr(config,'ENV','desktop')
     with get_client() as client:
-        index=client.get('/?studio=1.4.2')
+        index=client.get('/?studio=1.4.3')
         assert index.headers['cache-control']=='no-store'
-        assert 'VoxLeaf Studio 1.4.2' in index.text
+        assert 'VoxLeaf Studio 1.4.3' in index.text
         for asset in ('styles.css','studio.css','app.js','studio.js'):
-            path='/static/'+asset+'?v=studio-1.4.2'
+            path='/static/'+asset+'?v=studio-1.4.3'
             assert path in index.text
             response=client.get(path)
             assert response.status_code==200 and response.headers['cache-control']=='no-store'

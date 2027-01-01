@@ -51,6 +51,7 @@ function field(parent, hint, fn) {
 }
 const get = (k, f) => JSON.parse(Phone.get(k) || JSON.stringify(f)),
   save = (k, v) => Phone.set(k, JSON.stringify(v));
+let discordPaused = false;
 let page = "Library",
   book = null,
   opts = {},
@@ -377,6 +378,7 @@ function studio(parent) {
       "wide",
     );
   }
+  discordSettings(parent);
   let ai = el(parent, "div", "", "card");
   el(ai, "small", "On-device AI");
   el(
@@ -793,6 +795,7 @@ function receive(type, data) {
   if (type === "opened") {
     let a = JSON.parse(data);
     if (!book || book.id !== a.id) return;
+    discordPaused = false;
     chapters = a.chapters;
     parts = [];
     for (let c of chapters) {
@@ -831,6 +834,7 @@ function receive(type, data) {
       return;
     }
     if (a.id !== book.id) return;
+    discordPaused = a.status === "Paused" || a.status === "Book finished";
     let changed = p !== a.p;
     p = a.p;
     ms = a.m;
@@ -844,3 +848,49 @@ go("Library");
 setInterval(() => {
   if (!document.hidden) act("state");
 }, 500);
+
+function discordSettings(parent) {
+  const card = el(parent, "div", "", "card");
+  el(card, "small", "Discord Rich Presence");
+  el(card, "p", "Keep VoxLeaf and Discord open on your PC. In desktop Settings → Discord, enable Android and enter the PC address and pairing key below. Your title and chapter or passage will be shared.", "muted");
+  const host = field(card, "PC address, e.g. 192.168.1.5", () => {});
+  host.value = get("dcHost", "");
+  const code = field(card, "32-character pairing key", () => {});
+  code.type = "password";
+  code.autocomplete = "off";
+  code.value = get("dcKey", "");
+  const toggle = btn(card, "", () => {
+    const enable = !get("dcOn", false);
+    if (enable) {
+      const ip = host.value.trim(), key = code.value.trim();
+      if (!/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip) ||
+          ip.split(".").length !== 4 || !ip.split(".").every(x => /^\d{1,3}$/.test(x) && +x <= 255) ||
+          !/^[0-9a-f]{32}$/i.test(key)) return toast("Check the private PC address and pairing key");
+      save("dcHost", ip);
+      save("dcKey", key);
+    }
+    save("dcOn", enable);
+    refresh();
+  }, "wide");
+  function refresh() {
+    host.disabled = code.disabled = get("dcOn", false);
+    toggle.textContent = host.disabled ? "Stop sharing to PC" : "Share via PC";
+  }
+  refresh();
+  if (book && page === "Reader") {
+    const key = "dcHide" + book.id;
+    const privacy = btn(card, "", () => {
+      save(key, !get(key, false));
+      label();
+    }, "wide");
+    function label() {
+      privacy.textContent = get(key, false) ? "Private · Allow this book" : "Hide this book from Discord";
+    }
+    label();
+  }
+}
+setInterval(() => {
+  if (page === "Reader" && book && !document.hidden && !on && !discordPaused && get("dcOn", false)
+      && !get("dcHide" + book.id, false) && chapters[here])
+    Phone.reading(book.id, book.title, chapters[here].name);
+}, 3200);

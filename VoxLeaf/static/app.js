@@ -1174,3 +1174,88 @@ function wireEvents(){
   };
 }
 document.addEventListener("DOMContentLoaded",()=>initialize().catch(err=>{console.error(err);toast('Failed to initialize VoxLeaf: '+err.message,'error');}));
+
+// Invoked only by the desktop window. Never send an API request for presence.
+window.voxleafPresence = (() => {
+  let owner, prefs, card, privacy;
+  const persist = () => safeStorage.setItem('discord.v1.' + owner, JSON.stringify(prefs));
+  function setup() {
+    card = document.createElement('section');
+    card.className = 'settings-card';
+    card.id = 'discord-settings';
+    card.innerHTML = `
+      <h2>Discord Rich Presence</h2>
+      <p>Share your book title, author, chapter and session time with Discord. Keep Discord desktop open.</p>
+      <label class="settings-row">Share activity <input type="checkbox" id="dc-on"></label>
+      <label>Discord Application ID
+        <input type="text" inputmode="numeric" maxlength="20" id="dc-id" placeholder="Public numeric ID" autocomplete="off">
+      </label>
+      <p>Use the ID from discord.com/developers/applications. Never enter a password or token.</p>
+      <label class="settings-row">Include silent reading <input type="checkbox" id="dc-read"></label>
+      <label class="settings-row">Receive Android activity over Wi-Fi <input type="checkbox" id="dc-phone"></label>
+      <details id="dc-pair"><summary>Pair Android</summary>
+        <p>In Android Studio → Discord, enter this PC’s private IPv4 address and the key below. Keep this key private.</p>
+        <strong id="dc-address"></strong><code id="dc-key"></code>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="dc-new">Replace key</button>
+      </details>
+      <p id="dc-status" role="status"></p>`;
+    $('#view-settings .settings-grid').prepend(card);
+    privacy = document.createElement('label');
+    privacy.id = 'dc-privacy';
+    privacy.innerHTML = '<input type="checkbox"> Hide this book from Discord';
+    $('#reader-book-author').after(privacy);
+    const rotate = () => {
+      prefs.key = Array.from(crypto.getRandomValues(new Uint8Array(16)), x=>x.toString(16).padStart(2,'0')).join('');
+      $('#dc-key').textContent = prefs.key;
+      persist();
+    };
+    $('#dc-new').onclick = rotate;
+    card.oninput = () => {
+      prefs.id = $('#dc-id').value.trim();
+      prefs.on = $('#dc-on').checked;
+      prefs.read = $('#dc-read').checked;
+      prefs.phone = $('#dc-phone').checked;
+      if (prefs.phone && !prefs.key) rotate();
+      $('#dc-pair').hidden = !prefs.phone;
+      persist();
+    };
+    privacy.onchange = () => {
+      if (!state.book) return;
+      prefs.private[state.book.id] = privacy.firstChild.checked;
+      persist();
+    };
+  }
+  return (status, address='') => {
+    if (!state.user) {
+      owner = null;
+      if (card) card.hidden = privacy.hidden = true;
+      return null;
+    }
+    if (!card) setup();
+    if (owner !== state.user.id) {
+      owner = state.user.id;
+      prefs = {on:false, read:true, phone:false, id:'', private:{}};
+      try {Object.assign(prefs, JSON.parse(safeStorage.getItem('discord.v1.'+owner)));} catch {}
+      card.hidden = false;
+      $('#dc-id').value = prefs.id;
+      for (const k of ['on','read','phone']) $('#dc-'+k).checked = prefs[k];
+      $('#dc-pair').hidden = !prefs.phone;
+      $('#dc-pair').open = false;
+      $('#dc-key').textContent = prefs.key || '';
+    }
+    $('#dc-address').textContent = address;
+    $('#dc-status').textContent = prefs.on ? status : 'Off';
+    privacy.hidden = !prefs.on;
+    privacy.firstChild.checked = !!prefs.private[state.book?.id];
+    if (!prefs.on) return null;
+    const result = {id:prefs.id, key:prefs.phone ? prefs.key : ''};
+    if (!state.book || !state.chapter || privacy.firstChild.checked || $('#view-reader').hidden ||
+        state.paused || (!state.playing && (!prefs.read || document.hidden))) return result;
+    const part = state.chapter.segments.length;
+    const percent = Math.floor(100*(state.chapterNumber + state.segmentNumber/Math.max(part,1))/Math.max(state.chapters.length,1));
+    result.book = {title:state.book.title, author:state.book.author || '',
+      mode:state.playing ? 'listening' : 'reading',
+      chapter:readerChapterTitle(state.chapter.chapter) + ' · ~' + percent + '%'};
+    return result;
+  };
+})();
