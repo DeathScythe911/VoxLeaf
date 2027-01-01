@@ -1,11 +1,11 @@
 # VoxLeaf and Discord
 
-Studio 1.4.3 adds optional Rich Presence for Windows and Linux. Sharing starts off. Android beta 3 can send activity through your desktop on the same network.
+Studio 1.4.4 adds optional Rich Presence for Windows and Linux. Sharing starts off. Android beta 3 can send activity through your desktop on the same network.
 
 ## Set up the desktop
 
 1. Start the Discord desktop app and sign in. Allow activity sharing in Discord's Activity Privacy settings.
-2. Open VoxLeaf Studio → Settings → Discord Rich Presence. Enter the public Application ID for VoxLeaf. To create one, use [Discord Developer Portal](https://discord.com/developers/applications) → New Application → VoxLeaf → General Information → Application ID. A single ID can be shared by all installations. Never enter a token, client secret or password.
+2. Open VoxLeaf Studio → Settings → Discord Rich Presence. The VoxLeaf Application ID (1588578193512599615) is built in. If you previously supplied your own ID, clear the override under Advanced to return to VoxLeaf. Never enter a token, client secret or password.
 3. Turn on Share activity. Leave Include silent reading checked for both reading and narration. Open a book. The desktop status reports whether Discord acknowledged the request. Visibility to other people also depends on Discord's settings.
 4. To exclude a book before it is ever shared, disable silent reading and open the book without starting narration, and select Hide this book from Discord before starting playback. That choice persists in the local reader profile. Disabling sharing does not erase activity Discord has already recorded.
 

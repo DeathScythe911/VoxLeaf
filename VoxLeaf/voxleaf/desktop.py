@@ -99,7 +99,7 @@ def run_window(data, smoke_test=False):
     uninstall_key=os.environ.pop('VOXLEAF_REMOVE_KEY','')
     def confirm_removal():
         answer=QMessageBox.question(view, 'Uninstall VoxLeaf?',
-            'Close VoxLeaf and remove Studio 1.4.3? The shared Python runtime will stay installed.\n\n'
+            'Close VoxLeaf and remove Studio 1.4.4? The shared Python runtime will stay installed.\n\n'
             'Your books, bookmarks, audio, AI models and settings will stay on this computer. '
             'The downloaded installer will remain for reinstallation.',
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
@@ -276,7 +276,7 @@ def run_window(data, smoke_test=False):
                 permission.deny()
 
         page.permissionRequested.connect(permission_requested)
-        view.setWindowTitle('VoxLeaf Studio 1.4.3')
+        view.setWindowTitle('VoxLeaf Studio 1.4.4')
         view.setWindowIcon(icon)
         view.resize(1220, 820)
         view.setMinimumSize(640, 520)
@@ -306,7 +306,7 @@ def run_window(data, smoke_test=False):
                     settings.sync()
             qt_app.aboutToQuit.connect(save_geometry)
 
-        edition_test = ("document.documentElement.dataset.studioReady==='1.4.3' && "
+        edition_test = ("document.documentElement.dataset.studioReady==='1.4.4' && "
                         "Boolean(document.querySelector('#studio-library-tools .studio-version')) && "
                         "typeof Discover.open==='function' && typeof Ease.tick==='function' && typeof Studio.tools==='function' && Boolean(document.querySelector('#audio-element'))")
         if smoke_test:
@@ -328,13 +328,13 @@ def run_window(data, smoke_test=False):
                     return
                 def checked(ready):
                     if not ready:
-                        logging.error('Studio 1.4.3 interface failed its startup check')
-                        QMessageBox.warning(view,'VoxLeaf Studio 1.4.3',
-                            'Studio controls failed to load. Close all VoxLeaf windows and reopen VoxLeaf-Studio-1.4.3.exe. Your library is unchanged.')
+                        logging.error('Studio 1.4.4 interface failed its startup check')
+                        QMessageBox.warning(view,'VoxLeaf Studio 1.4.4',
+                            'Studio controls failed to load. Close all VoxLeaf windows and reopen VoxLeaf-Studio-1.4.4.exe. Your library is unchanged.')
                 if success:
                     page.runJavaScript(edition_test,0,checked)
             view.loadFinished.connect(verify_release)
-        view.load(QUrl(f'http://{HOST}:{PORT}/?studio=1.4.3'))
+        view.load(QUrl(f'http://{HOST}:{PORT}/?studio=1.4.4'))
         if '--minimized' in sys.argv and not smoke_test:
             view.showMinimized()
         else:view.show()

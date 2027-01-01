@@ -233,7 +233,7 @@ const Studio = (() => {
   bar.id = "studio-library-tools";
   const edition = document.createElement("strong");
   edition.className = "studio-version";
-  edition.textContent = "Studio 1.4.3";
+  edition.textContent = "Studio 1.4.4";
   const top = $(".library-topline");
   top.after(bar);
   bar.append(top);
@@ -1724,4 +1724,4 @@ const Studio = (() => {
   };
 })();
 
-document.documentElement.dataset.studioReady = "1.4.3";
+document.documentElement.dataset.studioReady = "1.4.4";

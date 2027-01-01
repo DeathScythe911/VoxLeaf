@@ -1177,6 +1177,7 @@ document.addEventListener("DOMContentLoaded",()=>initialize().catch(err=>{consol
 
 // Invoked only by the desktop window. Never send an API request for presence.
 window.voxleafPresence = (() => {
+  const defaultDiscordId = '1588578193512599615'; // Public application ID, kept as a string.
   let owner, prefs, card, privacy;
   const persist = () => safeStorage.setItem('discord.v1.' + owner, JSON.stringify(prefs));
   function setup() {
@@ -1187,10 +1188,12 @@ window.voxleafPresence = (() => {
       <h2>Discord Rich Presence</h2>
       <p>Share your book title, author, chapter and session time with Discord. Keep Discord desktop open.</p>
       <label class="settings-row">Share activity <input type="checkbox" id="dc-on"></label>
-      <label>Discord Application ID
-        <input type="text" inputmode="numeric" maxlength="20" id="dc-id" placeholder="Public numeric ID" autocomplete="off">
-      </label>
-      <p>Use the ID from discord.com/developers/applications. Never enter a password or token.</p>
+      <details id="dc-advanced"><summary>Advanced · Custom Discord app</summary>
+        <label>Application ID override
+          <input type="text" inputmode="numeric" maxlength="20" id="dc-id" placeholder="${defaultDiscordId}" autocomplete="off">
+        </label>
+        <p>Leave blank to use VoxLeaf. Only enter a public numeric application ID.</p>
+      </details>
       <label class="settings-row">Include silent reading <input type="checkbox" id="dc-read"></label>
       <label class="settings-row">Receive Android activity over Wi-Fi <input type="checkbox" id="dc-phone"></label>
       <details id="dc-pair"><summary>Pair Android</summary>
@@ -1237,6 +1240,7 @@ window.voxleafPresence = (() => {
       prefs = {on:false, read:true, phone:false, id:'', private:{}};
       try {Object.assign(prefs, JSON.parse(safeStorage.getItem('discord.v1.'+owner)));} catch {}
       card.hidden = false;
+      $('#dc-advanced').open = false;
       $('#dc-id').value = prefs.id;
       for (const k of ['on','read','phone']) $('#dc-'+k).checked = prefs[k];
       $('#dc-pair').hidden = !prefs.phone;
@@ -1248,7 +1252,7 @@ window.voxleafPresence = (() => {
     privacy.hidden = !prefs.on;
     privacy.firstChild.checked = !!prefs.private[state.book?.id];
     if (!prefs.on) return null;
-    const result = {id:prefs.id, key:prefs.phone ? prefs.key : ''};
+    const result = {id:prefs.id || defaultDiscordId, key:prefs.phone ? prefs.key : ''};
     if (!state.book || !state.chapter || privacy.firstChild.checked || $('#view-reader').hidden ||
         state.paused || (!state.playing && (!prefs.read || document.hidden))) return result;
     const part = state.chapter.segments.length;
